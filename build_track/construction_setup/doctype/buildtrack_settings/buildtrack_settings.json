@@ -1,0 +1,336 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "company",
+  "column_break_3",
+  "create_cost_center_per_project",
+  "project_type",
+  "section_break_4",
+  "retention_percent",
+  "retention_limit_percent",
+  "defects_liability_months",
+  "column_break_5",
+  "advance_recovery_percent",
+  "recovery_start_percent",
+  "full_recovery_percent",
+  "column_break_6",
+  "payment_terms_days",
+  "tab_break_7",
+  "section_break_8",
+  "retention_receivable_account",
+  "retention_payable_account",
+  "column_break_9",
+  "works_item",
+  "subcontract_item",
+  "equipment_hire_item",
+  "column_break_10",
+  "sales_taxes_template",
+  "purchase_taxes_template",
+  "auto_submit_invoices",
+  "tab_break_11",
+  "section_break_12",
+  "standard_hours_per_day",
+  "overtime_multiplier",
+  "column_break_13",
+  "allow_over_execution",
+  "remind_missing_reports",
+  "column_break_14",
+  "material_warehouse"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Company"
+  },
+  {
+   "description": "Default company for new construction projects.",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "create_cost_center_per_project",
+   "fieldtype": "Check",
+   "label": "Create a Cost Center per Project"
+  },
+  {
+   "default": "Construction",
+   "fieldname": "project_type",
+   "fieldtype": "Link",
+   "label": "ERPNext Project Type",
+   "options": "Project Type"
+  },
+  {
+   "description": "Copied to new construction projects and subcontracts, where they can be changed.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Contract Defaults"
+  },
+  {
+   "default": "10",
+   "fieldname": "retention_percent",
+   "fieldtype": "Percent",
+   "label": "Retention %"
+  },
+  {
+   "default": "5",
+   "description": "Retention stops once it reaches this share of the contract value. 0 = no limit.",
+   "fieldname": "retention_limit_percent",
+   "fieldtype": "Percent",
+   "label": "Retention Limit (% of Contract)"
+  },
+  {
+   "default": "12",
+   "fieldname": "defects_liability_months",
+   "fieldtype": "Int",
+   "label": "Defects Liability Period (Months)"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "25",
+   "description": "Share of certified work deducted to repay the advance.",
+   "fieldname": "advance_recovery_percent",
+   "fieldtype": "Percent",
+   "label": "Advance Recovery Rate"
+  },
+  {
+   "default": "10",
+   "fieldname": "recovery_start_percent",
+   "fieldtype": "Percent",
+   "label": "Start Recovery At (% Certified)"
+  },
+  {
+   "default": "80",
+   "fieldname": "full_recovery_percent",
+   "fieldtype": "Percent",
+   "label": "Advance Fully Recovered By (% Certified)"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "payment_terms_days",
+   "fieldtype": "Int",
+   "label": "Payment Due (Days)"
+  },
+  {
+   "fieldname": "tab_break_7",
+   "fieldtype": "Tab Break",
+   "label": "Accounting"
+  },
+  {
+   "description": "Click <b>Create Default Accounts and Items</b> to set these up for the company.",
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Accounts and Items"
+  },
+  {
+   "description": "Retention held by clients (account type Receivable).",
+   "fieldname": "retention_receivable_account",
+   "fieldtype": "Link",
+   "label": "Retention Receivable Account",
+   "options": "Account"
+  },
+  {
+   "description": "Retention held from subcontractors (account type Payable).",
+   "fieldname": "retention_payable_account",
+   "fieldtype": "Link",
+   "label": "Retention Payable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Service item used on Sales Invoices for payment certificates.",
+   "fieldname": "works_item",
+   "fieldtype": "Link",
+   "label": "Works Billing Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "subcontract_item",
+   "fieldtype": "Link",
+   "label": "Subcontract Works Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "equipment_hire_item",
+   "fieldtype": "Link",
+   "label": "Equipment Hire Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sales_taxes_template",
+   "fieldtype": "Link",
+   "label": "Sales Taxes Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "purchase_taxes_template",
+   "fieldtype": "Link",
+   "label": "Purchase Taxes Template",
+   "options": "Purchase Taxes and Charges Template"
+  },
+  {
+   "default": "0",
+   "description": "Otherwise invoices are created as drafts for Accounts to review.",
+   "fieldname": "auto_submit_invoices",
+   "fieldtype": "Check",
+   "label": "Submit Invoices Automatically"
+  },
+  {
+   "fieldname": "tab_break_11",
+   "fieldtype": "Tab Break",
+   "label": "Site"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Site Reports"
+  },
+  {
+   "default": "8",
+   "fieldname": "standard_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Standard Hours per Day"
+  },
+  {
+   "default": "1.5",
+   "fieldname": "overtime_multiplier",
+   "fieldtype": "Float",
+   "label": "Overtime Rate Multiplier"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "Otherwise a site report cannot record more than the BOQ quantity (raise a Variation Order first).",
+   "fieldname": "allow_over_execution",
+   "fieldtype": "Check",
+   "label": "Allow Progress Above BOQ Quantity"
+  },
+  {
+   "default": "1",
+   "fieldname": "remind_missing_reports",
+   "fieldtype": "Check",
+   "label": "Remind Site Engineers About Missing Daily Reports"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Default target warehouse for material requests raised from the BOQ.",
+   "fieldname": "material_warehouse",
+   "fieldtype": "Link",
+   "label": "Material Request Warehouse",
+   "options": "Warehouse"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction Setup",
+ "name": "BuildTrack Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quantity Surveyor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

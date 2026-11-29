@@ -1,0 +1,81 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="bt-page">
+	<p><a href="/construction-projects">&larr; {{ _("All projects") }}</a></p>
+	<div class="bt-project__top">
+		<h1>{{ project.project_title | e }}</h1>
+		<span class="bt-pill bt-pill--{{ project.status | lower | replace(' ', '-') }}">{{ _(project.status) }}</span>
+	</div>
+	<div class="bt-muted">{{ project.name }}{% if project.contract_no %} · {{ _("Contract") }} {{ project.contract_no | e }}{% endif %}{% if project.site_address %} · {{ project.site_address | e }}{% endif %}</div>
+
+	<div class="bt-grid">
+		<div class="bt-card bt-kpi"><span>{{ _("Work done") }}</span><b>{{ (project.physical_progress or 0) | round(1) }}%</b>
+			<small class="{{ 'bt-bad' if behind > 5 else 'bt-muted' }}">{{ _("planned {0}%").format((project.planned_progress or 0) | round(1)) }}</small></div>
+		<div class="bt-card bt-kpi"><span>{{ _("Contract value") }}</span><b>{{ frappe.format(project.revised_contract_value, {"fieldtype": "Currency"}) }}</b>
+			{% if project.variations_value %}<small class="bt-muted">{{ _("incl. variations {0}").format(frappe.format(project.variations_value, {"fieldtype": "Currency"})) }}</small>{% endif %}</div>
+		<div class="bt-card bt-kpi"><span>{{ _("Certified to date") }}</span><b>{{ frappe.format(project.certified_to_date, {"fieldtype": "Currency"}) }}</b>
+			<small class="bt-muted">{{ _("retention held {0}").format(frappe.format(project.retention_held, {"fieldtype": "Currency"})) }}</small></div>
+		<div class="bt-card bt-kpi"><span>{{ _("Completion") }}</span><b>{{ frappe.format(project.revised_end_date, {"fieldtype": "Date"}) if project.revised_end_date else "-" }}</b>
+			{% if project.extension_days %}<small class="bt-muted">{{ _("{0} day(s) extension").format(project.extension_days) }}</small>{% endif %}</div>
+	</div>
+
+	{% if curve_svg %}
+	<div class="bt-card">
+		<h4>{{ _("Progress S-curve") }}</h4>
+		{{ curve_svg | safe }}
+	</div>
+	{% endif %}
+
+	{% if milestones %}
+	<div class="bt-card">
+		<h4>{{ _("Milestones") }}</h4>
+		{% for m in milestones %}
+		<div class="bt-row"><span>{{ m.milestone | e }}</span>
+			<span>{{ frappe.format(m.actual_date or m.planned_date, {"fieldtype": "Date"}) if (m.actual_date or m.planned_date) else "" }}
+				<span class="bt-pill bt-pill--{{ m.status | lower }}">{{ _(m.status) }}</span></span></div>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	<div class="bt-card">
+		<h4>{{ _("Payment Certificates") }}</h4>
+		{% for c in certificates %}
+		<div class="bt-row">
+			<span><b>{{ _("IPC No. {0}").format(c.ipc_no) }}</b> · {{ _("to {0}").format(frappe.format(c.period_to, {"fieldtype": "Date"})) }}
+				<span class="bt-pill bt-pill--{{ c.status | lower }}">{{ _(c.status) }}</span></span>
+			<span>{{ _("due") }} <b>{{ frappe.format(c.amount_due, {"fieldtype": "Currency"}) }}</b>
+				· <a href="/api/method/build_track.api.certificate_pdf?name={{ c.name | urlencode }}" target="_blank" rel="noopener">{{ _("PDF") }}</a></span>
+		</div>
+		{% else %}
+		<div class="bt-muted">{{ _("No certificates issued yet.") }}</div>
+		{% endfor %}
+	</div>
+
+	{% if variations %}
+	<div class="bt-card">
+		<h4>{{ _("Approved Variations") }}</h4>
+		{% for v in variations %}
+		<div class="bt-row"><span>{{ _("VO {0}").format(v.vo_no) }} · {{ v.title | e }}</span>
+			<span>{{ frappe.format(v.net_change, {"fieldtype": "Currency"}) }}{% if v.time_extension_days %} · {{ _("+{0} days").format(v.time_extension_days) }}{% endif %}</span></div>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	{% if photos %}
+	<div class="bt-card">
+		<h4>{{ _("Site Photos") }}</h4>
+		<div class="bt-photos">
+			{% for ph in photos %}
+			<figure>
+				<a href="/api/method/build_track.api.site_photo?name={{ ph.name | urlencode }}" target="_blank" rel="noopener">
+					<img loading="lazy" src="/api/method/build_track.api.site_photo?name={{ ph.name | urlencode }}" alt="{{ (ph.caption or '') | e }}">
+				</a>
+				<figcaption>{{ frappe.format(ph.report_date, {"fieldtype": "Date"}) }}{% if ph.caption %} · {{ ph.caption | e }}{% endif %}</figcaption>
+			</figure>
+			{% endfor %}
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

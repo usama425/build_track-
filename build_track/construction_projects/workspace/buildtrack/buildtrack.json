@@ -1,0 +1,412 @@
+{
+ "charts": [
+  {
+   "chart_name": "Certified Value per Month",
+   "label": "Certified Value per Month"
+  },
+  {
+   "chart_name": "Construction Projects by Status",
+   "label": "Construction Projects by Status"
+  },
+  {
+   "chart_name": "Daily Manpower on Site",
+   "label": "Daily Manpower on Site"
+  },
+  {
+   "chart_name": "Variations by Reason",
+   "label": "Variations by Reason"
+  }
+ ],
+ "content": "[{\"id\": \"btw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Construction at a Glance</b></span>\", \"col\": 12}}, {\"id\": \"btw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Construction Projects\", \"col\": 3}}, {\"id\": \"btw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Certified This Month\", \"col\": 3}}, {\"id\": \"btw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unpaid Certificates\", \"col\": 3}}, {\"id\": \"btw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Retention Held by Clients\", \"col\": 3}}, {\"id\": \"btw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Site Reports This Week\", \"col\": 3}}, {\"id\": \"btw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Equipment On Hire\", \"col\": 3}}, {\"id\": \"btw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Variations Awaiting Approval\", \"col\": 3}}, {\"id\": \"btw0000008\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"btw0000009\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Certified Value per Month\", \"col\": 8}}, {\"id\": \"btw0000010\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Construction Projects by Status\", \"col\": 4}}, {\"id\": \"btw0000011\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Daily Manpower on Site\", \"col\": 8}}, {\"id\": \"btw0000012\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Variations by Reason\", \"col\": 4}}, {\"id\": \"btw0000013\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"btw0000014\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"btw0000015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construction Cockpit\", \"col\": 4}}, {\"id\": \"btw0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construction Projects\", \"col\": 4}}, {\"id\": \"btw0000017\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Site Daily Reports\", \"col\": 4}}, {\"id\": \"btw0000018\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payment Certificates\", \"col\": 4}}, {\"id\": \"btw0000019\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BOQ Cost Variance\", \"col\": 4}}, {\"id\": \"btw0000020\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construction S-Curve\", \"col\": 4}}, {\"id\": \"btw0000021\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"btw0000022\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"btw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Projects and BOQ\", \"col\": 4}}, {\"id\": \"btw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Site\", \"col\": 4}}, {\"id\": \"btw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Billing\", \"col\": 4}}, {\"id\": \"btw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Subcontractors\", \"col\": 4}}, {\"id\": \"btw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"btw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-03 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "organization",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "BuildTrack",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Projects and BOQ",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construction Project",
+   "link_count": 0,
+   "link_to": "Construction Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "BOQ",
+   "link_count": 0,
+   "link_to": "BOQ",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "BOQ Item",
+   "link_count": 0,
+   "link_to": "BOQ Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Variation Order",
+   "link_count": 0,
+   "link_to": "Variation Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construction Cockpit",
+   "link_count": 0,
+   "link_to": "construction-cockpit",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Site",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Site Daily Report",
+   "link_count": 0,
+   "link_to": "Site Daily Report",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Equipment Hire",
+   "link_count": 0,
+   "link_to": "Equipment Hire",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Labour Trade",
+   "link_count": 0,
+   "link_to": "Labour Trade",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Billing",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Interim Payment Certificate",
+   "link_count": 0,
+   "link_to": "Interim Payment Certificate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retention Release",
+   "link_count": 0,
+   "link_to": "Retention Release",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subcontractors",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subcontract",
+   "link_count": 0,
+   "link_to": "Subcontract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subcontract Payment Certificate",
+   "link_count": 0,
+   "link_to": "Subcontract Payment Certificate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 8,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construction Project Summary",
+   "link_count": 0,
+   "link_to": "Construction Project Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "BOQ Cost Variance",
+   "link_count": 0,
+   "link_to": "BOQ Cost Variance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construction S-Curve",
+   "link_count": 0,
+   "link_to": "Construction S-Curve",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construction IPC Register",
+   "link_count": 0,
+   "link_to": "Construction IPC Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construction Retention Register",
+   "link_count": 0,
+   "link_to": "Construction Retention Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construction Subcontract Liability",
+   "link_count": 0,
+   "link_to": "Construction Subcontract Liability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Equipment Hire Utilisation",
+   "link_count": 0,
+   "link_to": "Equipment Hire Utilisation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Site Manpower Summary",
+   "link_count": 0,
+   "link_to": "Site Manpower Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "BuildTrack Settings",
+   "link_count": 0,
+   "link_to": "BuildTrack Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Labour Trade",
+   "link_count": 0,
+   "link_to": "Labour Trade",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction Projects",
+ "name": "BuildTrack",
+ "number_cards": [
+  {
+   "label": "Active Construction Projects",
+   "number_card_name": "Active Construction Projects"
+  },
+  {
+   "label": "Certified This Month",
+   "number_card_name": "Certified This Month"
+  },
+  {
+   "label": "Unpaid Certificates",
+   "number_card_name": "Unpaid Certificates"
+  },
+  {
+   "label": "Retention Held by Clients",
+   "number_card_name": "Retention Held by Clients"
+  },
+  {
+   "label": "Site Reports This Week",
+   "number_card_name": "Site Reports This Week"
+  },
+  {
+   "label": "Equipment On Hire",
+   "number_card_name": "Equipment On Hire"
+  },
+  {
+   "label": "Variations Awaiting Approval",
+   "number_card_name": "Variations Awaiting Approval"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Construction Manager"
+  },
+  {
+   "role": "Quantity Surveyor"
+  },
+  {
+   "role": "Site Engineer"
+  }
+ ],
+ "sequence_id": 14.0,
+ "shortcuts": [
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Construction Cockpit",
+   "link_to": "construction-cockpit",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Construction Projects",
+   "link_to": "Construction Project",
+   "stats_filter": "{\"status\": [\"in\", [\"Planning\", \"In Progress\", \"On Hold\", \"Practical Completion\"]]}",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Site Daily Reports",
+   "link_to": "Site Daily Report",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Payment Certificates",
+   "link_to": "Interim Payment Certificate",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "BOQ Cost Variance",
+   "link_to": "BOQ Cost Variance",
+   "stats_filter": "",
+   "type": "Report"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Construction S-Curve",
+   "link_to": "Construction S-Curve",
+   "stats_filter": "",
+   "type": "Report"
+  }
+ ],
+ "title": "BuildTrack"
+}

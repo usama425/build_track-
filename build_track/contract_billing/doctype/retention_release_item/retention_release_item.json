@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_doctype",
+  "reference_name",
+  "retention_journal_entry",
+  "retention_amount",
+  "released_before",
+  "balance",
+  "release_amount"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Certificate Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Certificate",
+   "options": "reference_doctype",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "retention_journal_entry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Retention Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "retention_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Retention Held",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "released_before",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Released Before",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "balance",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Balance",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "release_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Release Now"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Contract Billing",
+ "name": "Retention Release Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

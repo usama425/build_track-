@@ -1,0 +1,304 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "release_for",
+  "construction_project",
+  "project_title",
+  "company",
+  "column_break_1",
+  "customer",
+  "subcontract",
+  "supplier",
+  "column_break_2",
+  "posting_date",
+  "release_stage",
+  "release_percent",
+  "section_break_3",
+  "items",
+  "section_break_4",
+  "total_retention",
+  "total_released_before",
+  "column_break_5",
+  "balance_before",
+  "release_amount",
+  "column_break_6",
+  "journal_entry",
+  "section_break_7",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "RR-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "RR-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Client",
+   "description": "<b>Client</b>: retention the client held from our certificates becomes due. <b>Subcontractor</b>: retention we held is paid back.",
+   "fieldname": "release_for",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Release To",
+   "options": "Client\nSubcontractor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "construction_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Construction Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "construction_project.project_title",
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "label": "Project Title",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.release_for=='Client'",
+   "fetch_from": "construction_project.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.release_for=='Subcontractor'",
+   "fieldname": "subcontract",
+   "fieldtype": "Link",
+   "label": "Subcontract",
+   "mandatory_depends_on": "eval:doc.release_for=='Subcontractor'",
+   "options": "Subcontract"
+  },
+  {
+   "depends_on": "eval:doc.release_for=='Subcontractor'",
+   "fetch_from": "subcontract.supplier",
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Subcontractor",
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "release_stage",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Release Stage",
+   "options": "Practical Completion\nEnd of Defects Liability\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "50",
+   "description": "Applied to every entry by <b>Get Retention Entries</b>. Amounts can be edited per row.",
+   "fieldname": "release_percent",
+   "fieldtype": "Percent",
+   "label": "Release % of Balance"
+  },
+  {
+   "description": "Retention booked by submitted certificates whose invoices are posted.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Retention Entries"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Entries",
+   "options": "Retention Release Item"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_retention",
+   "fieldtype": "Currency",
+   "label": "Retention Held",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_released_before",
+   "fieldtype": "Currency",
+   "label": "Released Before",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "balance_before",
+   "fieldtype": "Currency",
+   "label": "Balance Before Release",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "release_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Release Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Retention Release",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Contract Billing",
+ "name": "Retention Release",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quantity Surveyor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "project_title",
+ "track_changes": 1
+}

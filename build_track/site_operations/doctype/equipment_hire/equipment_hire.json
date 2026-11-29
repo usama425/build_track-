@@ -1,0 +1,470 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "construction_project",
+  "project_title",
+  "project",
+  "company",
+  "column_break_1",
+  "ownership",
+  "supplier",
+  "supplier_name",
+  "column_break_2",
+  "status",
+  "section_break_3",
+  "equipment_type",
+  "equipment_name",
+  "registration_no",
+  "column_break_4",
+  "with_operator",
+  "fuel_included",
+  "hire_reference",
+  "section_break_5",
+  "rate_basis",
+  "rate",
+  "minimum_hours_per_day",
+  "column_break_6",
+  "mobilisation_charge",
+  "demobilisation_charge",
+  "section_break_7",
+  "hire_start",
+  "expected_off_hire",
+  "column_break_8",
+  "off_hire_date",
+  "days_on_hire",
+  "section_break_9",
+  "total_hours_worked",
+  "total_idle_hours",
+  "column_break_10",
+  "total_breakdown_hours",
+  "utilisation_percent",
+  "column_break_11",
+  "last_used_on",
+  "section_break_12",
+  "billed_upto",
+  "column_break_13",
+  "total_billed",
+  "section_break_14",
+  "billing",
+  "section_break_15",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "EQH-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "EQH-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "construction_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Construction Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "construction_project.project_title",
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "label": "Project Title",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.project",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "ERPNext Project",
+   "options": "Project",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Hired",
+   "fieldname": "ownership",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Ownership",
+   "options": "Hired\nOwn Fleet"
+  },
+  {
+   "depends_on": "eval:doc.ownership=='Hired'",
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hire Company",
+   "mandatory_depends_on": "eval:doc.ownership=='Hired'",
+   "options": "Supplier"
+  },
+  {
+   "depends_on": "eval:doc.ownership=='Hired'",
+   "fetch_from": "supplier.supplier_name",
+   "fieldname": "supplier_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Hire Company Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nOn Hire\nOff-Hired\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Equipment"
+  },
+  {
+   "fieldname": "equipment_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Equipment Type",
+   "options": "Excavator\nBackhoe Loader\nBulldozer\nWheel Loader\nMobile Crane\nTower Crane\nConcrete Mixer\nConcrete Pump\nDump Truck\nRoller / Compactor\nGenerator\nForklift\nScaffolding\nOther",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "equipment_name",
+   "fieldtype": "Data",
+   "label": "Make / Model",
+   "reqd": 1
+  },
+  {
+   "fieldname": "registration_no",
+   "fieldtype": "Data",
+   "label": "Registration / Fleet No."
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "with_operator",
+   "fieldtype": "Check",
+   "label": "Operator Included"
+  },
+  {
+   "fieldname": "fuel_included",
+   "fieldtype": "Check",
+   "label": "Fuel Included in Rate"
+  },
+  {
+   "fieldname": "hire_reference",
+   "fieldtype": "Data",
+   "label": "Supplier Reference"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Rate"
+  },
+  {
+   "default": "Per Day",
+   "fieldname": "rate_basis",
+   "fieldtype": "Select",
+   "label": "Rate Basis",
+   "options": "Per Hour\nPer Day\nPer Week\nPer Month",
+   "reqd": 1
+  },
+  {
+   "description": "Own fleet: internal cost rate, used in utilisation reports only.",
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.rate_basis=='Per Hour'",
+   "description": "On days the machine is used or on standby, at least this many hours are billed.",
+   "fieldname": "minimum_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Minimum Billable Hours per Day"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobilisation_charge",
+   "fieldtype": "Currency",
+   "label": "Mobilisation Charge"
+  },
+  {
+   "fieldname": "demobilisation_charge",
+   "fieldtype": "Currency",
+   "label": "Demobilisation Charge"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Hire Period"
+  },
+  {
+   "fieldname": "hire_start",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "On Hire From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_off_hire",
+   "fieldtype": "Date",
+   "label": "Expected Off-Hire"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "off_hire_date",
+   "fieldtype": "Date",
+   "label": "Off-Hired On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "days_on_hire",
+   "fieldtype": "Int",
+   "label": "Days on Hire",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Totals from submitted Site Daily Reports.",
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Usage"
+  },
+  {
+   "fieldname": "total_hours_worked",
+   "fieldtype": "Float",
+   "label": "Hours Worked",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_idle_hours",
+   "fieldtype": "Float",
+   "label": "Idle Hours",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_breakdown_hours",
+   "fieldtype": "Float",
+   "label": "Breakdown Hours",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "utilisation_percent",
+   "fieldtype": "Percent",
+   "label": "Utilisation",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_used_on",
+   "fieldtype": "Date",
+   "label": "Last Used On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.ownership=='Hired'",
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "billed_upto",
+   "fieldtype": "Date",
+   "label": "Billed Up To",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_billed",
+   "fieldtype": "Currency",
+   "label": "Total Billed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.ownership=='Hired'",
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "billing",
+   "fieldtype": "Table",
+   "label": "Hire Invoices",
+   "no_copy": 1,
+   "options": "Equipment Hire Billing",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Equipment Hire",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Site Operations",
+ "name": "Equipment Hire",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quantity Surveyor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "equipment_name,equipment_type,registration_no,construction_project",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "equipment_name",
+ "track_changes": 1
+}

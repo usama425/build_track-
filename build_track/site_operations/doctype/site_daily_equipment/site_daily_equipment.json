@@ -1,0 +1,89 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "equipment_hire",
+  "equipment_name",
+  "hours_worked",
+  "idle_hours",
+  "breakdown_hours",
+  "fuel_litres",
+  "operator_name",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "equipment_hire",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Equipment",
+   "options": "Equipment Hire"
+  },
+  {
+   "columns": 2,
+   "fetch_from": "equipment_hire.equipment_name",
+   "fetch_if_empty": 1,
+   "fieldname": "equipment_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Equipment Name"
+  },
+  {
+   "columns": 1,
+   "fieldname": "hours_worked",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Worked (h)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "idle_hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Idle (h)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "breakdown_hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Breakdown (h)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "fuel_litres",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Fuel (L)"
+  },
+  {
+   "columns": 2,
+   "fieldname": "operator_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Operator"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Site Operations",
+ "name": "Site Daily Equipment",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

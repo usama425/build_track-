@@ -1,0 +1,29 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="bt-page">
+	<h1>{{ _("My Construction Projects") }}</h1>
+	{% for p in projects %}
+	<a class="bt-card bt-project" href="/construction-project?project={{ p.name | urlencode }}">
+		<div class="bt-project__top">
+			<b>{{ p.project_title | e }}</b>
+			<span class="bt-pill bt-pill--{{ p.status | lower | replace(' ', '-') }}">{{ _(p.status) }}</span>
+		</div>
+		<div class="bt-muted">{{ p.name }}{% if p.site_address %} · {{ p.site_address | e }}{% endif %}</div>
+		<div class="bt-progress" title="{{ _('Work done') }} {{ (p.physical_progress or 0) | round(1) }}% / {{ _("planned") }} {{ (p.planned_progress or 0) | round(1) }}%">
+			<div class="bt-progress__planned" style="width: {{ [p.planned_progress or 0, 100] | min }}%"></div>
+			<div class="bt-progress__done" style="width: {{ [p.physical_progress or 0, 100] | min }}%"></div>
+		</div>
+		<dl class="bt-facts">
+			<div><dt>{{ _("Work done") }}</dt><dd>{{ (p.physical_progress or 0) | round(1) }}%</dd></div>
+			<div><dt>{{ _("Planned by today") }}</dt><dd>{{ (p.planned_progress or 0) | round(1) }}%</dd></div>
+			<div><dt>{{ _("Contract value") }}</dt><dd>{{ frappe.format(p.revised_contract_value, {"fieldtype": "Currency"}) }}</dd></div>
+			<div><dt>{{ _("Certified") }}</dt><dd>{{ frappe.format(p.certified_to_date, {"fieldtype": "Currency"}) }}</dd></div>
+			<div><dt>{{ _("Completion") }}</dt><dd>{{ frappe.format(p.revised_end_date, {"fieldtype": "Date"}) if p.revised_end_date else "-" }}</dd></div>
+		</dl>
+	</a>
+	{% else %}
+	<div class="bt-card bt-muted">{{ _("No construction projects are linked to your account yet. Please contact your project manager.") }}</div>
+	{% endfor %}
+</div>
+{% endblock %}

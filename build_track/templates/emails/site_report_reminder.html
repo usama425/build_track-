@@ -1,0 +1,6 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 580px;">
+	<p>{{ _("Hello,") }}</p>
+	<p>{{ _("No site daily report was recorded for <b>{0}</b> on <b>{1}</b>.").format(project_title | e, report_date) }}</p>
+	<p>{{ _("Daily reports keep the BOQ progress, the S-curve and equipment hire billing accurate. Please record the labour, equipment, work done and photos for that day.") }}</p>
+	<p><a href="{{ new_report_url }}" style="background: #b45309; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none;">{{ _("Record the daily report") }}</a></p>
+</div>

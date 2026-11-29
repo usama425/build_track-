@@ -1,0 +1,472 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-03 10:00:00.000000",
+ "default_print_format": "BuildTrack Site Diary",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "construction_project",
+  "project_title",
+  "project",
+  "title",
+  "column_break_2",
+  "report_date",
+  "shift",
+  "column_break_3",
+  "prepared_by",
+  "section_break_4",
+  "weather",
+  "temperature",
+  "column_break_5",
+  "weather_impact",
+  "hours_lost",
+  "section_break_6",
+  "work_summary",
+  "tab_break_7",
+  "section_break_8",
+  "labour",
+  "total_headcount",
+  "column_break_9",
+  "total_man_hours",
+  "column_break_10",
+  "total_labour_cost",
+  "section_break_11",
+  "equipment",
+  "total_equipment_hours",
+  "column_break_12",
+  "total_idle_hours",
+  "column_break_13",
+  "total_breakdown_hours",
+  "tab_break_14",
+  "section_break_15",
+  "progress",
+  "value_of_work_done",
+  "tab_break_16",
+  "photo_gallery",
+  "section_break_17",
+  "photos",
+  "tab_break_18",
+  "section_break_19",
+  "toolbox_talk_held",
+  "incidents",
+  "near_misses",
+  "column_break_20",
+  "safety_notes",
+  "section_break_21",
+  "delays_and_issues",
+  "instructions_received",
+  "column_break_22",
+  "materials_received",
+  "visitors",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Report"
+  },
+  {
+   "default": "SDR-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "SDR-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "construction_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Construction Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "construction_project.project_title",
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Project Title",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.project",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "ERPNext Project",
+   "options": "Project",
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Report Date",
+   "reqd": 1
+  },
+  {
+   "default": "Day",
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "Day\nNight"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "__user",
+   "fieldname": "prepared_by",
+   "fieldtype": "Link",
+   "label": "Prepared By",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Weather"
+  },
+  {
+   "default": "Sunny",
+   "fieldname": "weather",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Weather",
+   "options": "Sunny\nCloudy\nRain\nHeavy Rain\nWindy\nStorm\nHot\nCold"
+  },
+  {
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "Temperature (°C)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "None",
+   "fieldname": "weather_impact",
+   "fieldtype": "Select",
+   "label": "Weather Impact",
+   "options": "None\nMinor Delay\nWork Stopped"
+  },
+  {
+   "depends_on": "eval:doc.weather_impact!='None'",
+   "fieldname": "hours_lost",
+   "fieldtype": "Float",
+   "label": "Hours Lost"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Work Summary"
+  },
+  {
+   "fieldname": "work_summary",
+   "fieldtype": "Text Editor",
+   "label": "Work Carried Out"
+  },
+  {
+   "fieldname": "tab_break_7",
+   "fieldtype": "Tab Break",
+   "label": "Labour and Equipment"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Labour on Site"
+  },
+  {
+   "fieldname": "labour",
+   "fieldtype": "Table",
+   "label": "Labour",
+   "options": "Site Daily Labour"
+  },
+  {
+   "fieldname": "total_headcount",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Total Headcount",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_man_hours",
+   "fieldtype": "Float",
+   "label": "Total Man-hours",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_labour_cost",
+   "fieldtype": "Currency",
+   "label": "Labour Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Equipment on Site"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Table",
+   "label": "Equipment",
+   "options": "Site Daily Equipment"
+  },
+  {
+   "fieldname": "total_equipment_hours",
+   "fieldtype": "Float",
+   "label": "Equipment Hours Worked",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_idle_hours",
+   "fieldtype": "Float",
+   "label": "Idle Hours",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_breakdown_hours",
+   "fieldtype": "Float",
+   "label": "Breakdown Hours",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_14",
+   "fieldtype": "Tab Break",
+   "label": "Progress"
+  },
+  {
+   "description": "Quantities executed today against BOQ items. Submitting the report updates the BOQ progress.",
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Work Done Today"
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Table",
+   "label": "Progress",
+   "options": "Site Daily Progress"
+  },
+  {
+   "bold": 1,
+   "fieldname": "value_of_work_done",
+   "fieldtype": "Currency",
+   "label": "Value of Work Done",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_16",
+   "fieldtype": "Tab Break",
+   "label": "Photos"
+  },
+  {
+   "fieldname": "photo_gallery",
+   "fieldtype": "HTML",
+   "label": "Gallery"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "photos",
+   "fieldtype": "Table",
+   "label": "Photos",
+   "options": "Site Daily Photo"
+  },
+  {
+   "fieldname": "tab_break_18",
+   "fieldtype": "Tab Break",
+   "label": "Safety and Notes"
+  },
+  {
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break",
+   "label": "Safety"
+  },
+  {
+   "fieldname": "toolbox_talk_held",
+   "fieldtype": "Check",
+   "label": "Toolbox Talk Held"
+  },
+  {
+   "fieldname": "incidents",
+   "fieldtype": "Int",
+   "label": "Incidents"
+  },
+  {
+   "fieldname": "near_misses",
+   "fieldtype": "Int",
+   "label": "Near Misses"
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "safety_notes",
+   "fieldtype": "Small Text",
+   "label": "Safety Notes"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Site Log"
+  },
+  {
+   "fieldname": "delays_and_issues",
+   "fieldtype": "Small Text",
+   "label": "Delays and Issues"
+  },
+  {
+   "fieldname": "instructions_received",
+   "fieldtype": "Small Text",
+   "label": "Instructions Received"
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "materials_received",
+   "fieldtype": "Small Text",
+   "label": "Materials Received"
+  },
+  {
+   "fieldname": "visitors",
+   "fieldtype": "Small Text",
+   "label": "Visitors"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Site Daily Report",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Site Operations",
+ "name": "Site Daily Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quantity Surveyor",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "report_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

@@ -1,0 +1,507 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "boq",
+  "construction_project",
+  "project",
+  "column_break_1",
+  "bill_no",
+  "item_no",
+  "item_type",
+  "column_break_2",
+  "status",
+  "is_variation",
+  "variation_order",
+  "section_break_3",
+  "description",
+  "section_break_4",
+  "uom",
+  "original_qty",
+  "variation_qty",
+  "qty",
+  "column_break_5",
+  "rate",
+  "amount",
+  "section_break_6",
+  "resources",
+  "budget_rate",
+  "budget_amount",
+  "column_break_7",
+  "margin_amount",
+  "margin_percent",
+  "section_break_8",
+  "material_budget",
+  "labour_budget",
+  "equipment_budget",
+  "column_break_9",
+  "subcontract_budget",
+  "other_budget",
+  "section_break_10",
+  "planned_start",
+  "column_break_11",
+  "planned_end",
+  "section_break_12",
+  "executed_qty",
+  "progress_percent",
+  "column_break_13",
+  "certified_qty",
+  "certified_amount",
+  "column_break_14",
+  "subcontracted_qty",
+  "section_break_15",
+  "actual_cost",
+  "committed_cost",
+  "earned_value",
+  "column_break_16",
+  "cost_variance",
+  "cpi",
+  "column_break_17",
+  "forecast_cost",
+  "last_cost_update"
+ ],
+ "fields": [
+  {
+   "fieldname": "boq",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "BOQ",
+   "options": "BOQ",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "boq.construction_project",
+   "fieldname": "construction_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Construction Project",
+   "options": "Construction Project",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.project",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "ERPNext Project",
+   "options": "Project",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bill_no",
+   "fieldtype": "Autocomplete",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Bill",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "description": "e.g. 2.1.3 (letters, digits, dots and dashes).",
+   "fieldname": "item_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item No.",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Measured",
+   "fieldname": "item_type",
+   "fieldtype": "Select",
+   "label": "Item Type",
+   "options": "Measured\nLump Sum\nProvisional Sum\nDaywork"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Not Started\nIn Progress\nCompleted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_variation",
+   "fieldtype": "Check",
+   "label": "Added by Variation",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "variation_order",
+   "fieldtype": "Link",
+   "label": "Variation Order",
+   "no_copy": 1,
+   "options": "Variation Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Quantity and Rate"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "original_qty",
+   "fieldtype": "Float",
+   "label": "Contract Qty",
+   "precision": "3"
+  },
+  {
+   "fieldname": "variation_qty",
+   "fieldtype": "Float",
+   "label": "Variation Qty",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Current Qty",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Contract Rate"
+  },
+  {
+   "bold": 1,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Contract Amount",
+   "read_only": 1
+  },
+  {
+   "description": "Resources for <b>one unit</b> of this item. The budget rate is the sum of their cost per unit (wastage included).",
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Cost Build-up"
+  },
+  {
+   "fieldname": "resources",
+   "fieldtype": "Table",
+   "label": "Resources",
+   "options": "BOQ Item Resource"
+  },
+  {
+   "fieldname": "budget_rate",
+   "fieldtype": "Currency",
+   "label": "Budget Rate (per Unit)",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "budget_amount",
+   "fieldtype": "Currency",
+   "label": "Budgeted Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "margin_amount",
+   "fieldtype": "Currency",
+   "label": "Planned Margin",
+   "read_only": 1
+  },
+  {
+   "fieldname": "margin_percent",
+   "fieldtype": "Percent",
+   "label": "Planned Margin %",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Budget by Cost Type"
+  },
+  {
+   "fieldname": "material_budget",
+   "fieldtype": "Currency",
+   "label": "Material",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labour_budget",
+   "fieldtype": "Currency",
+   "label": "Labour",
+   "read_only": 1
+  },
+  {
+   "fieldname": "equipment_budget",
+   "fieldtype": "Currency",
+   "label": "Equipment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "subcontract_budget",
+   "fieldtype": "Currency",
+   "label": "Subcontract",
+   "read_only": 1
+  },
+  {
+   "fieldname": "other_budget",
+   "fieldtype": "Currency",
+   "label": "Other",
+   "read_only": 1
+  },
+  {
+   "description": "Used for the planned progress (S-curve). Leave empty to spread the item over the whole project.",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Schedule"
+  },
+  {
+   "fieldname": "planned_start",
+   "fieldtype": "Date",
+   "label": "Planned Start"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_end",
+   "fieldtype": "Date",
+   "label": "Planned Finish"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "executed_qty",
+   "fieldtype": "Float",
+   "label": "Executed Qty (Site Reports)",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "progress_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Work Done",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certified_qty",
+   "fieldtype": "Float",
+   "label": "Certified Qty",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certified_amount",
+   "fieldtype": "Currency",
+   "label": "Certified Amount",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "subcontracted_qty",
+   "fieldtype": "Float",
+   "label": "Subcontracted Qty",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Cost Control"
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "committed_cost",
+   "fieldtype": "Currency",
+   "label": "Open Commitments",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "earned_value",
+   "fieldtype": "Currency",
+   "label": "Earned Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_variance",
+   "fieldtype": "Currency",
+   "label": "Cost Variance (EV - AC)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cpi",
+   "fieldtype": "Float",
+   "label": "Cost Performance Index",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "forecast_cost",
+   "fieldtype": "Currency",
+   "label": "Forecast Cost at Completion",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_cost_update",
+   "fieldtype": "Datetime",
+   "label": "Costs Refreshed On",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction Projects",
+ "name": "BOQ Item",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quantity Surveyor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "item_no,description,bill_no",
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

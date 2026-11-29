@@ -1,0 +1,453 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-03 10:00:00.000000",
+ "default_print_format": "BuildTrack Interim Payment Certificate",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "construction_project",
+  "project_title",
+  "customer",
+  "customer_name",
+  "column_break_1",
+  "ipc_no",
+  "posting_date",
+  "status",
+  "column_break_2",
+  "period_from",
+  "period_to",
+  "company",
+  "project",
+  "section_break_3",
+  "items",
+  "section_break_4",
+  "gross_work_to_date",
+  "materials_on_site",
+  "gross_value_to_date",
+  "column_break_5",
+  "retention_to_date",
+  "advance_recovered_to_date",
+  "net_value_to_date",
+  "column_break_6",
+  "contract_value",
+  "percent_certified",
+  "section_break_7",
+  "previous_gross_value",
+  "gross_this_period",
+  "column_break_8",
+  "retention_this_period",
+  "advance_recovery_this_period",
+  "column_break_9",
+  "previous_net_value",
+  "amount_due",
+  "section_break_10",
+  "sales_invoice",
+  "retention_journal_entry",
+  "column_break_11",
+  "advance_allocated",
+  "invoice_outstanding",
+  "section_break_12",
+  "certified_by",
+  "column_break_13",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "IPC-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "IPC-.YYYY.-.#####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "construction_project",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Construction Project",
+   "options": "Construction Project",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "construction_project.project_title",
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Project Title",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Client",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Client Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ipc_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Certificate No.",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Certificate Date",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nCertified\nInvoiced\nPaid\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "label": "Period From",
+   "no_copy": 1
+  },
+  {
+   "default": "Today",
+   "description": "Work measured up to this date.",
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "label": "Valuation Date",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "construction_project.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "construction_project.project",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "ERPNext Project",
+   "options": "Project",
+   "read_only": 1
+  },
+  {
+   "description": "Enter the cumulative quantity to date for each item. <b>Get Items from BOQ</b> pre-fills it from the site reports.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Measured Work"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Interim Payment Certificate Item"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Valuation"
+  },
+  {
+   "fieldname": "gross_work_to_date",
+   "fieldtype": "Currency",
+   "label": "Work Done to Date",
+   "read_only": 1
+  },
+  {
+   "description": "Value of unfixed materials on site certified to date.",
+   "fieldname": "materials_on_site",
+   "fieldtype": "Currency",
+   "label": "Materials on Site (to Date)"
+  },
+  {
+   "bold": 1,
+   "fieldname": "gross_value_to_date",
+   "fieldtype": "Currency",
+   "label": "Gross Valuation to Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retention_to_date",
+   "fieldtype": "Currency",
+   "label": "Retention to Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "advance_recovered_to_date",
+   "fieldtype": "Currency",
+   "label": "Advance Recovered to Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_value_to_date",
+   "fieldtype": "Currency",
+   "label": "Net Certified to Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_value",
+   "fieldtype": "Currency",
+   "label": "Contract Value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "percent_certified",
+   "fieldtype": "Percent",
+   "label": "% of Contract Certified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "This Certificate"
+  },
+  {
+   "fieldname": "previous_gross_value",
+   "fieldtype": "Currency",
+   "label": "Previous Gross Valuation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross_this_period",
+   "fieldtype": "Currency",
+   "label": "Gross This Period",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retention_this_period",
+   "fieldtype": "Currency",
+   "label": "Less Retention",
+   "read_only": 1
+  },
+  {
+   "fieldname": "advance_recovery_this_period",
+   "fieldtype": "Currency",
+   "label": "Less Advance Recovery",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "previous_net_value",
+   "fieldtype": "Currency",
+   "label": "Previously Certified (Net)",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "amount_due",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount Due (before Tax)",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:doc.docstatus==1",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "retention_journal_entry",
+   "fieldtype": "Link",
+   "label": "Retention Journal Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "advance_allocated",
+   "fieldtype": "Currency",
+   "label": "Advance Allocated on Invoice",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "invoice_outstanding",
+   "fieldtype": "Currency",
+   "label": "Invoice Outstanding",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Certification"
+  },
+  {
+   "fieldname": "certified_by",
+   "fieldtype": "Data",
+   "label": "Certified By (Engineer)"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Interim Payment Certificate",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Contract Billing",
+ "name": "Interim Payment Certificate",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quantity Surveyor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "project_title",
+ "track_changes": 1
+}

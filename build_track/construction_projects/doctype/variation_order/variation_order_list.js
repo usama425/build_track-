@@ -1,0 +1,6 @@
+frappe.listview_settings["Variation Order"] = {
+	add_fields: ["status", "docstatus"],
+	get_indicator(doc) {
+		return build_track.indicator(doc.status);
+	},
+};

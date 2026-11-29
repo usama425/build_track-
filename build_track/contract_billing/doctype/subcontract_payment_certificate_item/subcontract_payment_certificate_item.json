@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "subcontract_item",
+  "boq_item",
+  "item_no",
+  "bill_no",
+  "description",
+  "uom",
+  "contract_qty",
+  "rate",
+  "previous_qty",
+  "cumulative_qty",
+  "this_period_qty",
+  "previous_amount",
+  "cumulative_amount",
+  "this_period_amount",
+  "percent_complete"
+ ],
+ "fields": [
+  {
+   "fieldname": "subcontract_item",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Subcontract Row"
+  },
+  {
+   "columns": 2,
+   "fieldname": "boq_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "BOQ Item",
+   "options": "BOQ Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_no",
+   "fieldtype": "Data",
+   "label": "Item No.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bill_no",
+   "fieldtype": "Data",
+   "label": "Bill",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "contract_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Subcontract Qty",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Rate",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "previous_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Previous Qty",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cumulative_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty to Date",
+   "precision": "3"
+  },
+  {
+   "fieldname": "this_period_qty",
+   "fieldtype": "Float",
+   "label": "This Period Qty",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previous_amount",
+   "fieldtype": "Currency",
+   "label": "Previous Amount",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cumulative_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount to Date",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "this_period_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "This Period",
+   "read_only": 1
+  },
+  {
+   "fieldname": "percent_complete",
+   "fieldtype": "Percent",
+   "label": "% Complete",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Contract Billing",
+ "name": "Subcontract Payment Certificate Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

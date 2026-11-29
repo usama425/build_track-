@@ -1,0 +1,47 @@
+{
+ "app": "build_track",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "building-2",
+   "link_to": "Construction Projects",
+   "link_type": "Sidebar",
+   "title": "Projects"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "hard-hat",
+   "link_to": "Site Operations",
+   "link_type": "Sidebar",
+   "title": "Site"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "receipt",
+   "link_to": "Contract Billing",
+   "link_type": "Sidebar",
+   "title": "Billing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "Construction Setup",
+   "link_type": "Sidebar",
+   "title": "Setup"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "build_track",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

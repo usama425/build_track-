@@ -1,0 +1,36 @@
+/* BuildTrack desk styles */
+.bt-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.bt-kpi { border: 1px solid var(--border-color); border-radius: var(--border-radius-md, 8px); padding: 10px 12px; background: var(--card-bg); }
+.bt-kpi__label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.bt-kpi__value { font-size: 19px; font-weight: 700; margin-top: 2px; color: var(--heading-color, var(--text-color)); }
+.bt-kpi__note { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+.bt-kpi--good { border-left: 3px solid var(--green-500); }
+.bt-kpi--bad { border-left: 3px solid var(--red-500); }
+.bt-panel { border: 1px solid var(--border-color); border-radius: var(--border-radius-md, 8px); padding: 10px 12px; background: var(--card-bg); margin-bottom: 12px; min-width: 0; }
+.bt-panel__head { font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bt-panel__head select { width: auto; }
+.bt-panel-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.bt-panel-row .bt-panel { margin-bottom: 12px; }
+.bt-panel--wide { grid-column: span 2; }
+@media (max-width: 991px) { .bt-panel--wide { grid-column: auto; } }
+.bt-bar { position: relative; height: 8px; border-radius: 4px; background: var(--gray-200); overflow: visible; min-width: 60px; }
+.bt-bar__done { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--blue-500); }
+.bt-bar--late .bt-bar__done { background: var(--orange-500); }
+.bt-bar__plan { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--gray-700); }
+.bt-bill { margin-bottom: 9px; }
+.bt-bill__name { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; gap: 8px; }
+.bt-bill__name span { color: var(--text-muted); white-space: nowrap; }
+.bt-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.bt-gallery__item { display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color); background: var(--card-bg); }
+.bt-gallery__item img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.bt-gallery__item span { display: block; padding: 4px 6px; font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-boq table { margin-bottom: 0; }
+.bt-boq .bt-boq__bill td { background: var(--subtle-fg, var(--gray-100)); font-weight: 600; }
+.bt-alert { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px dashed var(--border-color); font-size: 12.5px; }
+.bt-alert:last-child { border-bottom: 0; }
+.bt-preview { line-height: 1.9; }
+.bt-preview__total { font-weight: 700; font-size: 15px; margin-top: 4px; }
+.bt-cockpit { padding: 8px 0 30px; }
+.bt-cockpit__title h4 { margin-bottom: 2px; }
+.bt-cockpit__title { margin-bottom: 12px; }
+.bt-cockpit__empty { padding: 40px 0; text-align: center; }

@@ -1,0 +1,746 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-03 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "naming_series",
+  "project_title",
+  "customer",
+  "customer_name",
+  "column_break_2",
+  "status",
+  "company",
+  "project",
+  "cost_center",
+  "column_break_3",
+  "contract_type",
+  "contract_no",
+  "consultant",
+  "section_break_4",
+  "site_address",
+  "column_break_5",
+  "project_manager",
+  "site_engineer",
+  "section_break_6",
+  "start_date",
+  "planned_end_date",
+  "column_break_7",
+  "extension_days",
+  "revised_end_date",
+  "column_break_8",
+  "practical_completion_date",
+  "dlp_end_date",
+  "closed_on",
+  "tab_break_9",
+  "section_break_10",
+  "retention_percent",
+  "retention_limit_percent",
+  "column_break_11",
+  "payment_terms_days",
+  "section_break_12",
+  "advance_amount",
+  "advance_recovery_percent",
+  "column_break_13",
+  "recovery_start_percent",
+  "full_recovery_percent",
+  "section_break_14",
+  "defects_liability_months",
+  "section_break_15",
+  "milestones",
+  "tab_break_16",
+  "progress_html",
+  "section_break_17",
+  "physical_progress",
+  "planned_progress",
+  "column_break_18",
+  "spi",
+  "cpi",
+  "column_break_19",
+  "last_site_report",
+  "last_refreshed",
+  "tab_break_20",
+  "section_break_21",
+  "original_contract_value",
+  "variations_value",
+  "revised_contract_value",
+  "column_break_22",
+  "budget_cost",
+  "planned_margin",
+  "planned_margin_percent",
+  "section_break_23",
+  "certified_to_date",
+  "invoiced_to_date",
+  "payments_received",
+  "column_break_24",
+  "retention_held",
+  "advance_recovered",
+  "outstanding_receivable",
+  "section_break_25",
+  "actual_cost",
+  "committed_cost",
+  "earned_value",
+  "column_break_26",
+  "forecast_cost",
+  "forecast_margin",
+  "forecast_margin_percent",
+  "section_break_27",
+  "subcontract_value",
+  "subcontract_certified",
+  "column_break_28",
+  "subcontract_retention",
+  "tab_break_29",
+  "team",
+  "section_break_30",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "default": "CP-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CP-.YYYY.-.####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Project Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Client",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Client Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "Planning",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Planning\nIn Progress\nOn Hold\nPractical Completion\nClosed\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "description": "Created automatically. Costs and invoices are tagged with it.",
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "ERPNext Project",
+   "no_copy": 1,
+   "options": "Project",
+   "read_only": 1
+  },
+  {
+   "description": "Leave empty to create one for this project (see BuildTrack Settings).",
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Remeasurement",
+   "description": "Remeasurement contracts may certify more than the BOQ quantity; lump-sum contracts may not.",
+   "fieldname": "contract_type",
+   "fieldtype": "Select",
+   "label": "Contract Type",
+   "options": "Remeasurement\nLump Sum\nDesign and Build\nCost Plus"
+  },
+  {
+   "fieldname": "contract_no",
+   "fieldtype": "Data",
+   "label": "Contract Reference"
+  },
+  {
+   "fieldname": "consultant",
+   "fieldtype": "Data",
+   "label": "Engineer / Consultant"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Site and People"
+  },
+  {
+   "fieldname": "site_address",
+   "fieldtype": "Small Text",
+   "label": "Site Location"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project_manager",
+   "fieldtype": "Link",
+   "label": "Project Manager",
+   "options": "User"
+  },
+  {
+   "description": "Receives the daily report reminders.",
+   "fieldname": "site_engineer",
+   "fieldtype": "Link",
+   "label": "Site Engineer",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "planned_end_date",
+   "fieldtype": "Date",
+   "label": "Planned Completion",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "From approved Variation Orders.",
+   "fieldname": "extension_days",
+   "fieldtype": "Int",
+   "label": "Time Extensions (Days)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "revised_end_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Revised Completion",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "practical_completion_date",
+   "fieldtype": "Date",
+   "label": "Practical Completion",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "dlp_end_date",
+   "fieldtype": "Date",
+   "label": "Defects Liability Ends",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_9",
+   "fieldtype": "Tab Break",
+   "label": "Contract Terms"
+  },
+  {
+   "description": "A share of every certificate is held back until completion. The limit caps the total held.",
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Retention"
+  },
+  {
+   "fieldname": "retention_percent",
+   "fieldtype": "Percent",
+   "label": "Retention %"
+  },
+  {
+   "description": "0 = no limit.",
+   "fieldname": "retention_limit_percent",
+   "fieldtype": "Percent",
+   "label": "Retention Limit (% of Contract)"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_terms_days",
+   "fieldtype": "Int",
+   "label": "Payment Due (Days)"
+  },
+  {
+   "description": "Recovery starts once certified work passes the start %, at the recovery rate, and the advance is repaid in full by the time certified work reaches the full-recovery %.",
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Advance Payment"
+  },
+  {
+   "fieldname": "advance_amount",
+   "fieldtype": "Currency",
+   "label": "Advance Amount"
+  },
+  {
+   "description": "0 = recover in proportion to the work certified.",
+   "fieldname": "advance_recovery_percent",
+   "fieldtype": "Percent",
+   "label": "Recovery Rate (% of Certified Work)"
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recovery_start_percent",
+   "fieldtype": "Percent",
+   "label": "Start Recovery At (% Certified)"
+  },
+  {
+   "description": "0 = no deadline.",
+   "fieldname": "full_recovery_percent",
+   "fieldtype": "Percent",
+   "label": "Fully Recovered By (% Certified)"
+  },
+  {
+   "fieldname": "section_break_14",
+   "fieldtype": "Section Break",
+   "label": "Defects Liability"
+  },
+  {
+   "fieldname": "defects_liability_months",
+   "fieldtype": "Int",
+   "label": "Defects Liability Period (Months)"
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Milestones"
+  },
+  {
+   "fieldname": "milestones",
+   "fieldtype": "Table",
+   "label": "Milestones",
+   "options": "Construction Project Milestone"
+  },
+  {
+   "fieldname": "tab_break_16",
+   "fieldtype": "Tab Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "progress_html",
+   "fieldtype": "HTML",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Performance"
+  },
+  {
+   "fieldname": "physical_progress",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Work Done (by Value)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_progress",
+   "fieldtype": "Percent",
+   "label": "Planned by Today",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "spi",
+   "fieldtype": "Float",
+   "label": "Schedule Performance (SPI)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cpi",
+   "fieldtype": "Float",
+   "label": "Cost Performance (CPI)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_site_report",
+   "fieldtype": "Date",
+   "label": "Last Site Report",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_refreshed",
+   "fieldtype": "Datetime",
+   "label": "Figures Refreshed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_20",
+   "fieldtype": "Tab Break",
+   "label": "Financials"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Contract Value"
+  },
+  {
+   "fieldname": "original_contract_value",
+   "fieldtype": "Currency",
+   "label": "Original Contract Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "variations_value",
+   "fieldtype": "Currency",
+   "label": "Approved Variations",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "revised_contract_value",
+   "fieldtype": "Currency",
+   "label": "Revised Contract Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "budget_cost",
+   "fieldtype": "Currency",
+   "label": "Budgeted Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_margin",
+   "fieldtype": "Currency",
+   "label": "Planned Margin",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_margin_percent",
+   "fieldtype": "Percent",
+   "label": "Planned Margin %",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_23",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "certified_to_date",
+   "fieldtype": "Currency",
+   "label": "Certified to Date (Gross)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "invoiced_to_date",
+   "fieldtype": "Currency",
+   "label": "Invoiced to Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "payments_received",
+   "fieldtype": "Currency",
+   "label": "Payments Received",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retention_held",
+   "fieldtype": "Currency",
+   "label": "Retention Held by Client",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "advance_recovered",
+   "fieldtype": "Currency",
+   "label": "Advance Recovered",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_receivable",
+   "fieldtype": "Currency",
+   "label": "Outstanding Invoices",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_25",
+   "fieldtype": "Section Break",
+   "label": "Cost"
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost (Ledger)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "committed_cost",
+   "fieldtype": "Currency",
+   "label": "Open Commitments",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "earned_value",
+   "fieldtype": "Currency",
+   "label": "Earned Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_26",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "forecast_cost",
+   "fieldtype": "Currency",
+   "label": "Forecast Cost at Completion",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "forecast_margin",
+   "fieldtype": "Currency",
+   "label": "Forecast Margin",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "forecast_margin_percent",
+   "fieldtype": "Percent",
+   "label": "Forecast Margin %",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_27",
+   "fieldtype": "Section Break",
+   "label": "Subcontractors"
+  },
+  {
+   "fieldname": "subcontract_value",
+   "fieldtype": "Currency",
+   "label": "Subcontracted Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "subcontract_certified",
+   "fieldtype": "Currency",
+   "label": "Certified to Subcontractors",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_28",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "subcontract_retention",
+   "fieldtype": "Currency",
+   "label": "Retention Held from Subcontractors",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_break_29",
+   "fieldtype": "Tab Break",
+   "label": "Team"
+  },
+  {
+   "description": "Site Engineers only see the projects they are part of.",
+   "fieldname": "team",
+   "fieldtype": "Table",
+   "label": "Project Team",
+   "options": "Construction Project Team"
+  },
+  {
+   "fieldname": "section_break_30",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction Projects",
+ "name": "Construction Project",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Construction Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quantity Surveyor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Site Engineer",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "project_title,customer_name,status",
+ "show_name_in_global_search": 1,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "project_title",
+ "track_changes": 1
+}
