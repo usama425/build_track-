@@ -142,7 +142,7 @@ $(document).on("app_ready", function () {
 	frappe.realtime.on("buildtrack_alert", (data) => {
 		const link =
 			data.doctype && data.name
-				? ` <a href="/desk/${frappe.router.slug(data.doctype)}/${encodeURIComponent(data.name)}">${__("Open")}</a>`
+				? ` <a href="/app/${frappe.router.slug(data.doctype)}/${encodeURIComponent(data.name)}">${__("Open")}</a>`
 				: "";
 		frappe.show_alert({ message: frappe.utils.escape_html(data.subject) + link, indicator: "orange" }, 10);
 	});

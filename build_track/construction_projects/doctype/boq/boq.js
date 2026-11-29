@@ -52,7 +52,7 @@ function render_items(frm) {
 				const rows = bill.items
 					.map(
 						(i) => `<tr data-name="${e(i.name)}">
-							<td><a href="/desk/boq-item/${encodeURIComponent(i.name)}">${e(i.item_no)}</a>${i.is_variation ? ` <span class="indicator-pill purple">${__("VO")}</span>` : ""}</td>
+							<td><a href="/app/boq-item/${encodeURIComponent(i.name)}">${e(i.item_no)}</a>${i.is_variation ? ` <span class="indicator-pill purple">${__("VO")}</span>` : ""}</td>
 							<td>${e(i.description)}</td><td>${e(i.uom)}</td>
 							<td class="text-right">${format_number(i.qty, null, 3)}</td>
 							<td class="text-right">${build_track.money(i.rate)}</td>

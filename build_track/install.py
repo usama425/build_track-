@@ -147,7 +147,7 @@ def after_install():
 	grant_read_access()
 	setup_settings()
 	frappe.db.commit()
-	print(_("BuildTrack installed. Open /desk/buildtrack to get started."))
+	print(_("BuildTrack installed. Open /app/buildtrack to get started."))
 
 
 def after_migrate():

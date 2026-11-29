@@ -24,7 +24,7 @@ def setting(fieldname, default=None):
 
 
 def settings_link() -> str:
-	return '<a href="/desk/buildtrack-settings">' + _("BuildTrack Settings") + "</a>"
+	return '<a href="/app/buildtrack-settings">' + _("BuildTrack Settings") + "</a>"
 
 
 def require_setting(fieldname: str, label: str):

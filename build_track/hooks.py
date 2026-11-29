@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "build_track",
 		"logo": "/assets/build_track/images/buildtrack-logo.svg",
 		"title": "BuildTrack",
-		"route": "/desk/buildtrack",
+		"route": "/app/buildtrack",
 		"has_permission": "build_track.utils.permissions.has_app_permission",
 	}
 ]

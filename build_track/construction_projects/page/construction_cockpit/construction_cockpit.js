@@ -127,7 +127,7 @@ build_track.Cockpit = class Cockpit {
 			(data.reports || []).length
 				? `<table class="table table-sm"><thead><tr><th>${__("Date")}</th><th>${__("Weather")}</th><th class="text-right">${__("People")}</th><th class="text-right">${__("Work Done")}</th></tr></thead><tbody>${data.reports
 						.map(
-							(r) => `<tr><td><a href="/desk/site-daily-report/${encodeURIComponent(r.name)}">${frappe.datetime.str_to_user(r.report_date)}</a>${cint(r.incidents) ? ` <span class="indicator-pill red">${__("Incident")}</span>` : ""}</td>
+							(r) => `<tr><td><a href="/app/site-daily-report/${encodeURIComponent(r.name)}">${frappe.datetime.str_to_user(r.report_date)}</a>${cint(r.incidents) ? ` <span class="indicator-pill red">${__("Incident")}</span>` : ""}</td>
 								<td>${e(__(r.weather || ""))}</td><td class="text-right">${cint(r.total_headcount)}</td><td class="text-right">${build_track.money(r.value_of_work_done)}</td></tr>`
 						)
 						.join("")}</tbody></table>`
@@ -137,7 +137,7 @@ build_track.Cockpit = class Cockpit {
 			(data.equipment || []).length
 				? data.equipment
 						.map(
-							(q) => `<div class="bt-bill"><div class="bt-bill__name"><a href="/desk/equipment-hire/${encodeURIComponent(q.name)}">${e(q.equipment_name)}</a>
+							(q) => `<div class="bt-bill"><div class="bt-bill__name"><a href="/app/equipment-hire/${encodeURIComponent(q.name)}">${e(q.equipment_name)}</a>
 								<span>${e(q.supplier_name || __("Own fleet"))}</span></div>${build_track.progress_bar(q.utilisation_percent)}</div>`
 						)
 						.join("")
@@ -147,7 +147,7 @@ build_track.Cockpit = class Cockpit {
 			(data.photos || []).length
 				? `<div class="bt-gallery">${data.photos
 						.map(
-							(ph) => `<a class="bt-gallery__item" href="/desk/site-daily-report/${encodeURIComponent(ph.report)}">
+							(ph) => `<a class="bt-gallery__item" href="/app/site-daily-report/${encodeURIComponent(ph.report)}">
 								<img src="${encodeURI(ph.photo)}" loading="lazy" alt="${e(ph.caption)}">
 								<span>${frappe.datetime.str_to_user(ph.report_date)}${ph.caption ? " · " + e(ph.caption) : ""}</span></a>`
 						)

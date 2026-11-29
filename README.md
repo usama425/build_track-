@@ -128,8 +128,8 @@ Use the branch that matches your bench:
 
 ```bash
 cd ~/frappe-bench
-bench get-app erpnext --branch version-16      # if not installed yet
-bench get-app https://github.com/usama425/build_track- --branch version-16
+bench get-app erpnext --branch version-15      # if not installed yet
+bench get-app https://github.com/usama425/build_track- --branch version-15
 
 bench --site your-site.local install-app erpnext build_track
 bench --site your-site.local migrate
@@ -157,7 +157,7 @@ On install, BuildTrack adds:
 4. **Start Works** on the project. Site engineers record **Site Daily Reports**. Add the project team so they only see their own projects.
 5. Record the client's advance as a **Payment Entry** tagged with the project (button on the project: *Create → Advance Receipt*).
 6. Raise an **Interim Payment Certificate** at the end of each month. Save it to pre-fill, review the quantities, then submit.
-7. Watch the **Construction Cockpit** (`/desk/construction-cockpit`) and the **BuildTrack** workspace.
+7. Watch the **Construction Cockpit** (`/app/construction-cockpit`) and the **BuildTrack** workspace.
 
 ## Payment certificates: the maths
 
@@ -261,7 +261,7 @@ Costs, budgets and margins are never exposed. Photos and PDFs are served through
 | **Equipment Hire Utilisation** | Worked / idle / breakdown hours, utilisation, hire cost and cost per worked hour |
 | **Site Manpower Summary** | Worker-days, average headcount, man-hours, overtime share and labour cost by trade, day, project or workforce |
 
-**Construction Cockpit** (`/desk/construction-cockpit`) shows one project on one screen:
+**Construction Cockpit** (`/app/construction-cockpit`) shows one project on one screen:
 - KPI tiles and the S-curve
 - what needs attention: draft BOQ, a missing site report, draft certificates, plant past its off-hire date, a CPI or SPI warning, retention due
 - budget vs actual by cost type, and progress by bill
