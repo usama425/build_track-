@@ -222,7 +222,7 @@ def s_curve_data(name: str, periodicity: str = "Monthly") -> dict:
 	)
 	cost_events = ledger_cost_events(cp.project)
 	activity = [getdate(d) for d, _v in (*earned_events, *certified_points, *cost_events) if d]
-	horizon = max([end, *[d for d in activity if d <= today]] or [end])
+	horizon = max([end, *[d for d in activity if d <= today]])
 	periodicity = periodicity if periodicity in ("Weekly", "Monthly") else "Monthly"
 	periods = calc.period_buckets(start, horizon, periodicity)
 	if len(periods) > MAX_PERIODS and periodicity == "Weekly":
