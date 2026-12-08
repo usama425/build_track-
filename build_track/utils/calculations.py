@@ -237,10 +237,7 @@ def evm(bac, ev, ac, pv=None) -> dict:
 	cpi = ev / ac if ac > 0 else None
 	spi = ev / float(pv) if pv else None
 	remaining = max(bac - ev, 0)
-	if cpi and cpi > 0:
-		eac = ac + remaining / cpi
-	else:
-		eac = ac + remaining
+	eac = ac + remaining / cpi if cpi and cpi > 0 else ac + remaining
 	return {
 		"cost_variance": money(ev - ac),
 		"schedule_variance": money(ev - float(pv)) if pv is not None else None,

@@ -52,7 +52,7 @@ def make_supplier(name="_BT Subcontractor") -> str:
 
 
 def make_project(title="_BT Harbour Tower", **values):
-	doc = frappe.get_doc(
+	return frappe.get_doc(
 		{
 			"doctype": "Construction Project",
 			"project_title": title,
@@ -70,7 +70,6 @@ def make_project(title="_BT Harbour Tower", **values):
 			**values,
 		}
 	).insert()
-	return doc
 
 
 def boq_of(project) -> str:
