@@ -43,11 +43,11 @@ def s_curve_svg(labels: list[str], rows: list[dict], width: int = 680, height: i
 	parts = [
 		f'<svg class="bt-curve" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(_("S-curve"))}" xmlns="http://www.w3.org/2000/svg">'
 	]
-	for pct in (0, 25, 50, 75, 100):
-		parts.append(
-			f'<line x1="{left}" x2="{width - right}" y1="{y(pct)}" y2="{y(pct)}" stroke="#e5e7eb" stroke-width="1"/>'
-			f'<text x="{left - 6}" y="{y(pct) + 4}" text-anchor="end" font-size="10" fill="#6b7280">{pct}%</text>'
-		)
+	parts.extend(
+		f'<line x1="{left}" x2="{width - right}" y1="{y(pct)}" y2="{y(pct)}" stroke="#e5e7eb" stroke-width="1"/>'
+		f'<text x="{left - 6}" y="{y(pct) + 4}" text-anchor="end" font-size="10" fill="#6b7280">{pct}%</text>'
+		for pct in (0, 25, 50, 75, 100)
+	)
 	every = max(1, len(labels) // 8)
 	for i, label in enumerate(labels):
 		if i % every == 0 or i == len(labels) - 1:
