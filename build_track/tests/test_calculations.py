@@ -13,16 +13,19 @@ from build_track.utils.calculations import (
 	can_transition,
 	certificate_figures,
 	cost_build_up,
+	days_between,
 	evm,
 	hire_units,
 	item_no_key,
 	labour_line,
 	measurement_line,
 	months_fraction,
+	overlap,
 	period_buckets,
 	planned_value_at,
 	progress_fraction,
 	release_amounts,
+	resource_line,
 	retention_to_date,
 	s_curve,
 	utilisation,
@@ -228,3 +231,22 @@ class TestHelpers(UnitTestCase):
 		self.assertTrue(can_transition("Practical Completion", "Closed"))
 		self.assertFalse(can_transition("Planning", "Closed"))
 		self.assertFalse(can_transition("Closed", "In Progress"))
+
+
+class TestPeriodsAndResources(UnitTestCase):
+	def test_days_between_is_inclusive(self):
+		self.assertEqual(days_between(date(2026, 1, 1), date(2026, 1, 31)), 31)
+		self.assertEqual(days_between(date(2026, 2, 1), date(2026, 1, 1)), 0)
+		self.assertEqual(days_between(None, date(2026, 1, 1)), 0)
+
+	def test_overlap(self):
+		self.assertEqual(
+			overlap(date(2026, 1, 1), date(2026, 1, 31), date(2026, 1, 20), date(2026, 2, 10)),
+			(date(2026, 1, 20), date(2026, 1, 31)),
+		)
+		self.assertIsNone(overlap(date(2026, 1, 1), date(2026, 1, 10), date(2026, 1, 11), date(2026, 1, 20)))
+
+	def test_resource_line_adds_wastage(self):
+		line = resource_line(2, 10, 5, 3)
+		self.assertEqual(line, {"amount_per_unit": 21.0, "total_qty": 6.3, "total_amount": 63.0})
+		self.assertEqual(resource_line(None, 10, None, 3)["total_amount"], 0)
