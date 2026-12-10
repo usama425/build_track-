@@ -2,7 +2,10 @@
 
 from datetime import date
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
 from build_track.utils.calculations import (
 	add_months,
@@ -37,7 +40,7 @@ TERMS = {
 }
 
 
-class TestRetention(FrappeTestCase):
+class TestRetention(UnitTestCase):
 	def test_percentage_of_gross(self):
 		self.assertEqual(retention_to_date(200_000, 10), 20_000)
 
@@ -50,7 +53,7 @@ class TestRetention(FrappeTestCase):
 		self.assertEqual(release_amounts([100], 150), [100.0])
 
 
-class TestAdvanceRecovery(FrappeTestCase):
+class TestAdvanceRecovery(UnitTestCase):
 	def test_nothing_before_the_start_threshold(self):
 		self.assertEqual(advance_recovery_to_date(90_000, 100_000, 1_000_000, 25, 10, 80), 0)
 
@@ -70,7 +73,7 @@ class TestAdvanceRecovery(FrappeTestCase):
 		self.assertEqual(advance_recovery_to_date(550_000, 100_000, 1_000_000, 0, 10, 0), 50_000)
 
 
-class TestCertificates(FrappeTestCase):
+class TestCertificates(UnitTestCase):
 	def test_measurement_line_is_cumulative(self):
 		line = measurement_line(rate=12.5, previous_qty=40, cumulative_qty=100, contract_qty=200)
 		self.assertEqual(line["this_period_qty"], 60)
@@ -117,7 +120,7 @@ class TestCertificates(FrappeTestCase):
 		)
 
 
-class TestCostAndEarnedValue(FrappeTestCase):
+class TestCostAndEarnedValue(UnitTestCase):
 	def test_cost_build_up(self):
 		resources = [
 			{
@@ -159,7 +162,7 @@ class TestCostAndEarnedValue(FrappeTestCase):
 		self.assertEqual(line["labour_cost"], 550)
 
 
-class TestSchedule(FrappeTestCase):
+class TestSchedule(UnitTestCase):
 	def test_planned_value_is_linear(self):
 		items = [(1000, date(2026, 1, 1), date(2026, 1, 10))]
 		self.assertEqual(planned_value_at(items, date(2025, 12, 31)), 0)
@@ -191,7 +194,7 @@ class TestSchedule(FrappeTestCase):
 		self.assertEqual(add_months(date(2026, 11, 15), 14), date(2028, 1, 15))
 
 
-class TestEquipmentHire(FrappeTestCase):
+class TestEquipmentHire(UnitTestCase):
 	def test_hourly_with_minimum(self):
 		logs = [(6, 0, 0), (2, 1, 0), (0, 0, 8), (9, 0, 0)]
 		# 8 (min), 8 (min), breakdown day not billed, 9
@@ -210,7 +213,7 @@ class TestEquipmentHire(FrappeTestCase):
 		self.assertEqual(utilisation(200, 10, 8), 100)
 
 
-class TestHelpers(FrappeTestCase):
+class TestHelpers(UnitTestCase):
 	def test_item_numbers(self):
 		self.assertTrue(valid_item_no("2.1.10"))
 		self.assertTrue(valid_item_no("A-3"))
