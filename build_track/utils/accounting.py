@@ -199,7 +199,7 @@ def create_ipc_invoice(ipc) -> str | None:
 		frappe.msgprint(_("Nothing to invoice: no new work was certified on {0}.").format(ipc.name))
 		return None
 	works_item = require_setting("works_item", "Works Billing Item")
-	period = "{0} – {1}".format(frappe.format(ipc.period_from, "Date"), frappe.format(ipc.period_to, "Date"))
+	period = "{} – {}".format(frappe.format(ipc.period_from, "Date"), frappe.format(ipc.period_to, "Date"))
 	by_bill = {}
 	for row in ipc.items:
 		by_bill[row.bill_no or ""] = by_bill.get(row.bill_no or "", 0) + flt(row.this_period_amount)
